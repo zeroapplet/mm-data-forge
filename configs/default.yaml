@@ -1,0 +1,32 @@
+generation:
+  n_spatial: 2000
+  n_temporal: 2000
+  n_audio: 1000
+  seed: 42
+
+generators:
+  spatial:
+    question_types: ["binary", "mcq", "counting"]
+    image_size: [640, 480]
+  temporal:
+    question_types: ["ordering", "duration", "localization"]
+  audio:
+    question_types: ["event_detection", "emotion", "ordering"]
+
+quality:
+  consistency:
+    check_duplicates: true
+    min_question_length: 10
+    max_question_length: 512
+  judge:
+    enabled: false           # set to true and provide API key to enable LLM scoring
+    provider: openai
+    model: gpt-4o-mini
+    threshold: 0.6
+    max_retries: 3
+    retry_delay: 2.0
+
+output:
+  dir: ./outputs/dataset
+  shard_size: 5000
+  format: jsonl

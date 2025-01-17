@@ -83,9 +83,12 @@ class SpatialReasoningGenerator(BaseGenerator):
     def _mcq_relation(self, objects: List[Dict]) -> Sample:
         a, b = random.sample(objects, 2)
         correct_relation = self._spatial_relation(a, b)
-        distractors = random.sample(
-            [r for r in RELATIONS if r != correct_relation], min(3, len(RELATIONS) - 1)
-        )
+        pool = [r for r in RELATIONS if r != correct_relation]
+        n_distractors = min(3, len(pool))
+        distractors = random.sample(pool, n_distractors)
+        # pad to 3 if needed (shouldn't happen given RELATIONS size)
+        while len(distractors) < 3:
+            distractors.append("adjacent to")
         question = f"What is the spatial relationship between the {a['label']} and the {b['label']}?"
         return self._format_mcq(question, correct_relation, distractors[:3])
 

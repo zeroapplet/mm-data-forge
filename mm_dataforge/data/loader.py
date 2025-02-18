@@ -83,3 +83,15 @@ class DatasetLoader:
             modality_counts[m] = modality_counts.get(m, 0) + 1
             total += 1
         return {"total": total, "by_modality": modality_counts}
+
+
+def batch_iter(loader, batch_size: int = 64):
+    """Yield batches of items from a DatasetLoader."""
+    batch = []
+    for item in loader:
+        batch.append(item)
+        if len(batch) >= batch_size:
+            yield batch
+            batch = []
+    if batch:
+        yield batch

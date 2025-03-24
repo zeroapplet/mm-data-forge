@@ -195,3 +195,10 @@ pytest tests/ -v
 ## License
 
 Apache 2.0
+
+---
+
+## Changelog
+
+- **v0.2.0** (2025-03): Batch iter helper, tests package fix, README updates
+- **v0.1.0** (2025-01): Initial release with spatial/temporal/audio generators + consistency checker
